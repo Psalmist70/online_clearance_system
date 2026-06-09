@@ -1,0 +1,38 @@
+<?php
+include("../includes/auth_check.php");
+include("../config/database.php");
+include("../includes/header.php");
+include("../includes/layout_start.php");
+
+$student_id = $_SESSION['user_id'];
+$unit_id = 5;
+
+$file = $_FILES['proof']['name'];
+$tmp = $_FILES['proof']['tmp_name'];
+
+move_uploaded_file($tmp, "../uploads/dsa/".$file);
+
+// insert or update request
+$check = mysqli_query($conn, "SELECT * FROM clearance_requests 
+WHERE student_id='$student_id' AND clearance_unit_id='$unit_id'");
+
+if(mysqli_num_rows($check) > 0){
+
+    $sql = "UPDATE clearance_requests 
+    SET status='Pending' 
+    WHERE student_id='$student_id' AND clearance_unit_id='$unit_id'";
+
+} else {
+
+    $sql = "INSERT INTO clearance_requests 
+    (student_id, clearance_unit_id, status)
+    VALUES 
+    ('$student_id','$unit_id','Pending')";
+}
+
+mysqli_query($conn, $sql);
+
+echo "DSA Clearance Submitted Successfully";
+
+include("../includes/layout_end.php");
+?>

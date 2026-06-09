@@ -1,0 +1,368 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+:root{
+    --primary:#241965;
+    --secondary:#6A2B76;
+    --accent:#A81F48;
+    --green:#ACCD94;
+
+    --dark:#1d1d1d;
+    --light:#ffffff;
+    --soft:#f7f7fb;
+
+    --shadow:0 10px 30px rgba(0,0,0,0.08);
+    --radius:18px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Segoe UI", sans-serif;
+    background:#ffffff;
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar{
+    height:80px;
+    padding:0 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:linear-gradient(90deg,#241965,#6A2B76);
+}
+
+.topbar-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:white;
+}
+
+.topbar-left img{
+    width:45px;
+}
+
+.topbar-right{
+    display:flex;
+    gap:12px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn,
+.nav-btn{
+    padding:12px 20px;
+    border-radius:12px;
+    text-decoration:none;
+    transition:0.3s ease;
+    font-weight:600;
+}
+
+.btn{
+    background:white;
+    color:#241965;
+}
+
+.btn-outline{
+    border:2px solid white;
+    color:white;
+}
+
+.nav-btn{
+    background:white;
+    color:#241965;
+}
+
+.nav-btn.secondary{
+    background:#A81F48;
+    color:white;
+}
+
+.btn:hover,
+.nav-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero{
+    background:linear-gradient(90deg,#241965,#6A2B76);
+    padding:90px 8%;
+    color:white;
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:50px;
+    align-items:center;
+}
+
+.hero-text h1{
+    font-size:58px;
+    line-height:1.1;
+    margin:20px 0;
+}
+
+.hero-text p{
+    line-height:1.8;
+    opacity:0.9;
+    max-width:650px;
+}
+
+.tag{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+}
+
+.hero-actions{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+}
+
+.hero-card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(16px);
+    padding:30px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.hero-card img{
+    width:120px;
+    display:block;
+    margin:auto;
+    margin-bottom:25px;
+}
+
+.hero-mini-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.mini-card{
+    background:rgba(255,255,255,0.12);
+    padding:15px;
+    border-radius:16px;
+    text-align:center;
+}
+
+/* =========================================
+   SECTION
+========================================= */
+
+.section{
+    padding:90px 8%;
+}
+
+.section.white{
+    background:white;
+}
+
+.section.soft{
+    background:#f7f7fb;
+}
+
+.section-header{
+    margin-bottom:45px;
+}
+
+.section-header span{
+    color:#6A2B76;
+    font-weight:600;
+}
+
+.section-header h2{
+    font-size:40px;
+    margin-top:10px;
+    color:#241965;
+}
+
+.center{
+    text-align:center;
+}
+
+.white-text h2,
+.white-text span{
+    color:white;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.about-card{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+.gradient-card{
+    background:linear-gradient(135deg,#241965,#6A2B76);
+    color:white;
+}
+
+/* =========================================
+   OBJECTIVES + KPIs
+========================================= */
+
+.objective-grid,
+.kpi-grid,
+.matrix-grid,
+.notice-board{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.objective-card,
+.kpi-card,
+.matrix-card,
+.notice-card{
+    padding:28px;
+    border-radius:20px;
+    background:white;
+    box-shadow:var(--shadow);
+    transition:0.3s;
+}
+
+.kpi-card{
+    background:linear-gradient(135deg,#241965,#6A2B76);
+    color:white;
+}
+
+.objective-card:hover,
+.kpi-card:hover,
+.matrix-card:hover,
+.notice-card:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.timeline-section{
+    padding:90px 8%;
+    background:linear-gradient(90deg,#241965,#6A2B76);
+}
+
+.timeline{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.timeline-item{
+    background:rgba(255,255,255,0.12);
+    color:white;
+    padding:18px 25px;
+    border-radius:14px;
+    backdrop-filter:blur(12px);
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+.badge{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:30px;
+    margin:10px 0;
+    font-size:13px;
+    font-weight:600;
+}
+
+.green{
+    background:#e9f7e1;
+    color:#4f8f2f;
+}
+
+.yellow{
+    background:#fff3cd;
+    color:#ad7c00;
+}
+
+.red{
+    background:#ffe1e1;
+    color:#c0392b;
+}
+
+.gray{
+    background:#ececec;
+    color:#666;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer{
+    background:linear-gradient(90deg,#241965,#6A2B76);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.footer img{
+    width:80px;
+    margin-bottom:15px;
+}
+
+.footer h3{
+    margin-bottom:10px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:900px){
+
+    .hero-content,
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h1{
+        font-size:42px;
+    }
+
+    .topbar{
+        padding:20px;
+        flex-direction:column;
+        height:auto;
+        gap:15px;
+    }
+}
